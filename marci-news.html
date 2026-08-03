@@ -1,0 +1,464 @@
+
+```html
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MARCI NEWS</title>
+
+    <style>
+#site-content {
+    display: none;
+}
+
+#pin-screen {
+    position: fixed;
+    inset: 0;
+    background: #111;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999;
+}
+
+#pin-screen h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+#pin-input {
+    padding: 12px;
+    font-size: 22px;
+    width: 160px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+#pin-screen button {
+    padding: 12px 25px;
+    background: white;
+    color: #111;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#pin-error {
+    color: #ff4444;
+    font-weight: bold;
+}
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            color: #111;
+        }
+
+        /* FEJLÉC */
+
+        header {
+            background: #111;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -3px;
+        }
+
+        .date {
+            margin-top: 5px;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* MENÜ */
+
+        nav {
+            background: white;
+            border-bottom: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 12px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* TARTALOM */
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .breaking {
+            background: #111;
+            color: white;
+            padding: 12px 15px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .main-news {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .main-news h1 {
+            font-size: 38px;
+            margin-top: 0;
+        }
+
+        .main-news p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 18px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        /* HÍREK */
+
+        .section-title {
+            font-size: 26px;
+            border-bottom: 3px solid #111;
+            padding-bottom: 10px;
+            margin-top: 35px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .news-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .category {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #777;
+        }
+
+        .news-card h2 {
+            font-size: 21px;
+        }
+
+        .news-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* LÁBLÉC */
+
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        /* MOBIL */
+
+        @media (max-width: 700px) {
+
+            .logo {
+                font-size: 38px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 7px;
+            }
+
+            .main-news h1 {
+                font-size: 28px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+  #pin-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-align: center;
+}
+
+#site-content {
+    display: none;
+}  </style>
+</head>
+
+<body>
+<div id="pin-screen">
+
+    <h1>MARCI NEWS</h1>
+
+    <p>🔒 A hírek megtekintéséhez írd be a PIN-kódot!</p>
+
+    <input
+        type="password"
+        id="pin-input"
+        maxlength="4"
+        inputmode="numeric"
+        placeholder="PIN-kód"
+    >
+
+    <button onclick="checkPIN()">BELÉPÉS</button>
+
+    <p id="pin-error"></p>
+
+</div>
+<div id="site-content"><header>
+
+    <div class="logo">
+        MARCI NEWS
+    </div>
+
+    <div class="date">
+        2026. augusztus 3. • Online újság
+    </div>
+
+</header>
+
+
+<nav>
+
+    <a href="#">FŐOLDAL</a>
+    <a href="#">HÍREK</a>
+    <a href="#">SPORT</a>
+    <a href="#">TECH</a>
+    <a href="#">FILM & TV</a>
+    <a href="#">ZENE</a>
+
+</nav>
+
+
+<main>
+
+    <div class="breaking">
+        🔴 FRISS • Üdvözöl a MARCI NEWS!
+    </div>
+
+
+    <section class="main-news">
+
+        <div class="category">
+            KIEMELT HÍR
+        </div>
+
+        <h1>
+               20 milliós felhasználóvesztés után másolja a TikTokot a Facebook     </h1>
+
+        <p>
+            A Meta a TikTokhoz hasonló, teljes képernyős videós élménnyel kísérletezik a Facebookon, miközben a platform egyre nagyobb változásokon megy keresztül.
+        </p>
+
+        <a href="#" class="read-more">
+            CIKK ELOLVASÁSA →
+        </a>
+
+    </section>
+
+
+    <h2 class="section-title">
+        📰 Legfrissebb hírek
+    </h2>
+
+
+    <div class="news-grid">
+
+        <article class="news-card">
+
+            <div class="category">
+                TECH
+            </div>
+
+            <h2>
+                Meta: teljes képernyős videós élménnyel kísérletezik a Facebook
+            </h2>
+
+            <p>
+                A Facebook új, TikTokhoz hasonló videós felületet tesztel.
+            </p>
+
+        </article>
+
+
+        <article class="news-card">
+
+            <div class="category">
+                SPORT
+            </div>
+
+            <h2>
+               Liverpool 1–0-ra legyőzte a Wrexhamet
+            </h2>
+
+            <p>
+                A Liverpool felkészülési mérkőzésen 1–0-ra nyert a Wrexham ellen Rio Ngumoha góljával.
+            </p>
+
+        </article>
+
+
+        <article class="news-card">
+
+            <div class="category">
+                FILM & TV
+            </div>
+
+            <h2>
+                Egész augusztusban jönnek a legjobb családi filmek, szombat és vasárnap este a MED TV-n!
+            </h2>
+
+            <p>
+                Már kint vannak a legújabb plakátok, a MED TV Augusztusi Filmkínálatáról!
+            </p>
+
+        </article>
+
+    </div>
+
+
+    <h2 class="section-title">
+        🎵 Zene
+    </h2>
+
+
+    <div class="news-grid">
+
+        <article class="news-card">
+
+            <div class="category">
+                ZENE
+            </div>
+
+            <h2>
+                A hét legnagyobb zenei hírei
+            </h2>
+
+            <p>
+                Ide kerülhetnek az aktuális zenei hírek.
+            </p>
+
+        </article>
+
+
+        <article class="news-card">
+
+            <div class="category">
+                MARCI NEWS
+            </div>
+
+            <h2>
+                Hamarosan még több tartalom!
+            </h2>
+
+            <p>
+                A MARCI NEWS folyamatosan bővül.
+            </p>
+
+        </article>
+
+
+        <article class="news-card">
+
+            <div class="category">
+                EXTRA
+            </div>
+
+            <h2>
+                Hamarosan új rovatok is jönnek
+            </h2>
+
+            <p>
+                Új témák és új cikkek érkeznek.
+            </p>
+
+        </article>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    © 2026 MARCI NEWS • Minden jog fenntartva.
+
+</footer>
+</div>
+<script>
+
+function checkPIN() {
+
+    const pin = document.getElementById("pin-input").value;
+
+    if (pin === "1234") {
+
+        document.getElementById("pin-screen").style.display = "none";
+        document.getElementById("site-content").style.display = "block";
+
+    } else {
+
+        document.getElementById("pin-error").textContent =
+            "❌ Hibás PIN-kód!";
+
+    }
+
+}
+
+</script></body>
+</html>
+```
